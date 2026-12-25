@@ -1,0 +1,16 @@
+{
+  "project": "PERFECT Console",
+  "version": "0.2.0",
+  "status": "engineering prototype",
+  "components": [
+    {"id":"chassis","name":"Console Chassis","category":"Mechanical","status":"concept","material":"Aluminum / engineered polymer","purpose":"Structural enclosure"},
+    {"id":"motherboard","name":"Mainboard","category":"Electronics","status":"concept","material":"Multilayer PCB","purpose":"Central electrical interconnect"},
+    {"id":"apu","name":"APU / CPU / GPU","category":"Processing","status":"architecture pending","material":"Silicon semiconductor","purpose":"General processing and graphics"},
+    {"id":"memory","name":"System Memory","category":"Memory","status":"target pending validation","material":"DRAM","purpose":"Working memory"},
+    {"id":"ssd","name":"NVMe Storage","category":"Storage","status":"concept","material":"NAND flash","purpose":"Game and system storage"},
+    {"id":"power","name":"Power Management","category":"Electrical","status":"concept","material":"Power electronics","purpose":"Power conversion and distribution"},
+    {"id":"heatsink","name":"Heat Sink","category":"Thermal","status":"concept","material":"Aluminum / copper","purpose":"Heat dissipation"},
+    {"id":"fan","name":"Cooling Fan","category":"Thermal","status":"concept","material":"Engineered polymer","purpose":"Forced-air cooling"},
+    {"id":"controller","name":"Wireless Controller","category":"Input","status":"concept","material":"Electronics and polymer","purpose":"Player input and haptics"}
+  ]
+}

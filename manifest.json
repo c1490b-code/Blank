@@ -1,0 +1,55 @@
+{
+  "product": "PERFECT Console Engineering Platform",
+  "project": "PS6-CLASS",
+  "publisher": "CTHB / PERFECT-OS",
+  "version": "0.1.0",
+  "status": "development",
+  "reference": {
+    "product": "Sony PlayStation 6",
+    "source": "https://us.smartprix.com/gaming_consoles/sony-playstation-6-ps6-gaming-console-ppd1y7dfakzt",
+    "verification": "unverified rumors",
+    "cpu": "AMD Zen 6",
+    "cpu_cores": 10,
+    "ram_gb": 18,
+    "storage": "SSD",
+    "display": [
+      "4K",
+      "HDR"
+    ],
+    "connectivity": [
+      "Ethernet",
+      "Wi-Fi",
+      "Bluetooth",
+      "HDMI",
+      "USB"
+    ]
+  },
+  "location": {
+    "headquarters_proposal": "Pittsburg, California, USA",
+    "status": "proposed; site and land not acquired or verified"
+  },
+  "platforms": {
+    "development_host": "Pixel 11 / Android 17 / Termux",
+    "gaming_os": "XFire OS",
+    "gaming_company": "XGAMES LTD",
+    "parent_platform": "PERFECT-OS"
+  },
+  "engineering_layers": [
+    "LOCATION",
+    "MATERIALS",
+    "FABRICATION",
+    "ELECTRONICS",
+    "HARDWARE",
+    "THERMAL",
+    "FIRMWARE",
+    "OPERATING-SYSTEM",
+    "GAMING",
+    "DIGITAL-TWIN",
+    "NETWORK",
+    "TESTING",
+    "MANUFACTURING",
+    "RELEASE",
+    "DATA"
+  ],
+  "approval_required": true
+}

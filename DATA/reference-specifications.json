@@ -1,0 +1,37 @@
+{
+  "processor": {
+    "target": "Zen 6 reference",
+    "status": "unverified"
+  },
+  "cores": {
+    "target": 10,
+    "status": "unverified"
+  },
+  "memory": {
+    "target_gb": 18,
+    "status": "unverified"
+  },
+  "graphics": {
+    "target": "4K HDR",
+    "status": "design target"
+  },
+  "storage": {
+    "target": "SSD",
+    "status": "design target"
+  },
+  "network": [
+    "Ethernet",
+    "Wi-Fi",
+    "Bluetooth"
+  ],
+  "ports": [
+    "HDMI",
+    "USB"
+  ],
+  "controller": [
+    "Gyroscope",
+    "Accelerometer",
+    "Vibration",
+    "Motion"
+  ]
+}

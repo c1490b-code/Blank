@@ -1,0 +1,20 @@
+{
+  "headquarters_proposal": "Pittsburg, California, USA",
+  "status": "research required",
+  "site_acquired": false,
+  "zoning_verified": false,
+  "utility_capacity_verified": false,
+  "environmental_review": "not started",
+  "transport_assessment": "pending",
+  "required_assessments": [
+    "Land ownership and availability",
+    "Industrial zoning and permitting",
+    "Electrical service and grid capacity",
+    "Water and wastewater capacity",
+    "Cooling and environmental requirements",
+    "Fiber connectivity",
+    "Road and freight access",
+    "Environmental and safety compliance",
+    "Manufacturing workforce availability"
+  ]
+}

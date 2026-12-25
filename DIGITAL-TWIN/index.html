@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PERFECT Console Engineering</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090e18;color:#e8efff;font:14px system-ui}
+header{padding:17px;background:#111b2c;border-bottom:1px solid #354763}
+main{max-width:1300px;margin:auto;padding:14px}
+h1{font-size:22px;margin:0}
+h2{font-size:17px}
+small,.muted{color:#a7bad4}
+.panel{background:#111b2c;border:1px solid #354763;border-radius:12px;padding:14px;margin-bottom:13px}
+.layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr);gap:12px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}}
+canvas{width:100%;height:430px;display:block;touch-action:none}
+button{border:1px solid #456080;background:#1b2d47;color:white;padding:10px 13px;border-radius:7px;margin:3px;cursor:pointer}
+button.active{background:#2867b3}
+button:hover{background:#315783}
+.item{background:#1a2940;border-radius:8px;padding:10px;margin:6px 0;cursor:pointer}
+.item:hover{background:#29476b}
+.stat{font-size:22px;font-weight:bold}
+.tag{font-size:11px;color:#9fc6ff}
+#details{line-height:1.7}
+#layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:7px}
+a{color:#8dbfff}
+</style>
+</head>
+<body>
+<header>
+<h1>PERFECT-OS | Console Engineering</h1>
+<small>CTHB / PERFECT · Original console development · v0.2.0</small>
+</header>
+<main>
+
+<section class="panel">
+<div class="tag">ENGINEERING DIGITAL TWIN</div>
+<h2>Console assembly and inspection</h2>
+<small>Drag to rotate · Scroll to zoom · Select components to inspect</small>
+<div class="layout">
+<div>
+<canvas id="scene"></canvas>
+<button id="explode">Exploded view</button>
+<button id="reset">Reset camera</button>
+<button id="selectAll">Show assembly</button>
+</div>
+<div>
+<h2>Component inspector</h2>
+<div id="details">Select a component in the 3D model or component directory.</div>
+<h2>Assembly directory</h2>
+<div id="parts"></div>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>Engineering status</h2>
+<div id="stats" class="layout"></div>
+</section>
+
+<section class="panel">
+<h2>Engineering layers</h2>
+<div id="layers"></div>
+</section>
+
+<section class="panel">
+<h2>Location and manufacturing</h2>
+<div class="stat">Pittsburg, California</div>
+<p>Proposed industrial headquarters.</p>
+<p class="muted">Site acquisition, zoning, electrical capacity, water, environmental review and manufacturing feasibility remain unverified.</p>
+<a href="../LOCATION/site-assessment.json">Open site assessment data</a>
+</section>
+
+<section class="panel">
+<h2>Bill of materials</h2>
+<p>Preliminary assembly categories. No supplier or purchase commitments have been made.</p>
+<a href="../MANUFACTURING/bill-of-materials.json">View preliminary BOM</a>
+</section>
+
+<section class="panel">
+<h2>Reference specifications</h2>
+<p>PS6 rumored reference: 10-core Zen 6, 18 GB RAM, SSD, 4K/HDR. These are unverified rumors, not confirmed Sony specifications or finalized PERFECT design requirements.</p>
+<a href="../DATA/reference-specifications.json">View reference specification data</a>
+</section>
+
+<section class="panel">
+<h2>Platform integration</h2>
+<p>PERFECT-OS → Console Engineering → XFire OS → XGAMES LTD</p>
+<p class="muted">Development and validation require human approval.</p>
+</section>
+
+</main>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+const $=id=>document.getElementById(id);
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x101b2d);
+
+const camera=new THREE.PerspectiveCamera(42,1,.1,100);
+camera.position.set(8,8,10);
+
+const canvas=$('scene');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x35415a,2));
+const light=new THREE.DirectionalLight(0xffffff,3);
+light.position.set(6,10,7);
+scene.add(light);
+
+const assembly=new THREE.Group();
+scene.add(assembly);
+
+const parts=[
+{id:'chassis',name:'Console Chassis',category:'Mechanical',purpose:'Structural enclosure',status:'Concept',size:[6,.35,4],pos:[0,0,0],color:0x42536d},
+{id:'motherboard',name:'Mainboard',category:'Electronics',purpose:'Central electrical interconnect',status:'Concept',size:[5,.18,3],pos:[0,.4,0],color:0x168b75},
+{id:'apu',name:'APU / CPU / GPU',category:'Processing',purpose:'General processing and graphics',status:'Architecture pending',size:[1.5,.3,1.3],pos:[0,.8,0],color:0x397bda},
+{id:'memory',name:'System Memory',category:'Memory',purpose:'Working memory',status:'Target pending validation',size:[2,.22,.45],pos:[1.65,.8,0],color:0x55a9a0},
+{id:'ssd',name:'NVMe Storage',category:'Storage',purpose:'Game and system storage',status:'Concept',size:[1.6,.18,.5],pos:[-1.6,.8,.1],color:0xc69c51},
+{id:'power',name:'Power Management',category:'Electrical',purpose:'Power conversion and distribution',status:'Concept',size:[1.5,.55,1.3],pos:[-2,.85,1],color:0x687b91},
+{id:'heatsink',name:'Heat Sink',category:'Thermal',purpose:'Heat dissipation',status:'Concept',size:[2.3,.35,2],pos:[0,1.3,0],color:0x8294a9},
+{id:'fan',name:'Cooling Fan',category:'Thermal',purpose:'Forced-air cooling',status:'Concept',size:[1.15,.3,1.15],pos:[2,1.3,1],color:0x367cbd}
+];
+
+const meshes=new Map();
+
+function addPart(p){
+ const mesh=new THREE.Mesh(
+  new THREE.BoxGeometry(...p.size),
+  new THREE.MeshStandardMaterial({
+   color:p.color,metalness:.35,roughness:.45
+  })
+ );
+ mesh.position.set(...p.pos);
+ mesh.userData.part=p;
+ assembly.add(mesh);
+ meshes.set(p.id,mesh);
+}
+
+parts.forEach(addPart);
+
+const fan=meshes.get('fan');
+const ring=new THREE.Mesh(
+ new THREE.TorusGeometry(.42,.06,12,40),
+ new THREE.MeshStandardMaterial({color:0xb6c6d8})
+);
+ring.rotation.x=Math.PI/2;
+ring.position.y=.2;
+fan.add(ring);
+
+const floor=new THREE.GridHelper(14,14,0x486080,0x26364e);
+floor.position.y=-.3;
+scene.add(floor);
+
+let selected=null,exploded=false,dragging=false;
+let px=0,py=0;
+
+function inspect(p){
+ selected=p;
+ $('details').innerHTML=
+ `<h2>${p.name}</h2>
+ <p><span class="tag">${p.category}</span></p>
+ <p><b>Purpose:</b> ${p.purpose}</p>
+ <p><b>Status:</b> ${p.status}</p>
+ <p><b>Engineering ID:</b> ${p.id}</p>
+ <p class="muted">Dimensions and technical specifications require engineering validation.</p>`;
+ meshes.forEach((m,id)=>{
+  m.material.emissive.setHex(id===p.id?0x244477:0x000000);
+ });
+}
+
+function choose(id){
+ const p=parts.find(x=>x.id===id);
+ if(p)inspect(p);
+}
+$('parts').innerHTML=parts.map(p=>
+ `<div class="item" data-id="${p.id}">
+ <b>${p.name}</b><br><small>${p.category} · ${p.status}</small></div>`
+).join('');
+$('parts').querySelectorAll('[data-id]').forEach(el=>{
+ el.onclick=()=>choose(el.dataset.id);
+});
+
+const raycaster=new THREE.Raycaster();
+const pointer=new THREE.Vector2();
+
+canvas.addEventListener('click',e=>{
+ const r=canvas.getBoundingClientRect();
+ pointer.x=((e.clientX-r.left)/r.width)*2-1;
+ pointer.y=-((e.clientY-r.top)/r.height)*2+1;
+ raycaster.setFromCamera(pointer,camera);
+ const hit=raycaster.intersectObjects(assembly.children,false)[0];
+ if(hit?.object.userData.part)inspect(hit.object.userData.part);
+});
+
+canvas.addEventListener('pointerdown',e=>{
+ dragging=true;px=e.clientX;py=e.clientY;
+ canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointerup',()=>dragging=false);
+canvas.addEventListener('pointercancel',()=>dragging=false);
+canvas.addEventListener('pointermove',e=>{
+ if(!dragging)return;
+ assembly.rotation.y+=(e.clientX-px)*.008;
+ assembly.rotation.x+=(e.clientY-py)*.008;
+ px=e.clientX;py=e.clientY;
+});
+
+canvas.addEventListener('wheel',e=>{
+ camera.position.multiplyScalar(e.deltaY>0?1.08:.92);
+},{passive:true});
+
+$('explode').onclick=()=>{
+ exploded=!exploded;
+ parts.forEach((p,i)=>{
+ const m=meshes.get(p.id);
+ m.position.y=p.pos[1]+(exploded?(i-3.5)*.48:0);
+ });
+ $('explode').classList.toggle('active',exploded);
+};
+
+$('reset').onclick=()=>{
+ assembly.rotation.set(0,0,0);
+ camera.position.set(8,8,10);
+ camera.lookAt(0,.5,0);
+};
+$('selectAll').onclick=()=>{
+ meshes.forEach((m,id)=>m.material.emissive.setHex(0));
+ selected=null;
+ $('details').textContent='Full assembly selected. Choose a component to inspect.';
+};
+
+function resize(){
+ const w=canvas.clientWidth,h=canvas.clientHeight;
+ renderer.setSize(w,h,false);
+ camera.aspect=w/h;
+ camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(canvas);
+resize();
+
+function animate(){
+ requestAnimationFrame(animate);
+ renderer.render(scene,camera);
+}
+animate();
+
+const layers=[
+'Location and infrastructure','Raw materials and supply chain',
+'Semiconductor fabrication','Electronics and circuit design',
+'Motherboard and physical hardware','Thermal and power engineering',
+'Firmware and boot architecture','Operating system',
+'Gaming and XFire integration','Digital twin and browser',
+'Internet and networking','Testing and validation',
+'Manufacturing and assembly','Certification and release'
+];
+$('layers').innerHTML=layers.map((x,i)=>
+ `<div class="item"><small>Layer ${i+1}</small><br>${x}</div>`
+).join('');
+
+$('stats').innerHTML=`
+<div class="item"><div class="stat">${parts.length}</div>Modelled components</div>
+<div class="item"><div class="stat">14</div>Engineering layers</div>
+<div class="item"><div class="stat">0</div>Manufacturing certifications</div>
+<div class="item"><div class="stat">Development</div>Project status</div>`;
+</script>
+</body>
+</html>

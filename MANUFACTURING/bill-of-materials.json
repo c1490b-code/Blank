@@ -1,0 +1,18 @@
+{
+  "project": "PERFECT Console",
+  "status": "preliminary, non-procurement",
+  "assemblies": [
+    "Enclosure assembly",
+    "Motherboard assembly",
+    "Processor and graphics package",
+    "Memory subsystem",
+    "Storage subsystem",
+    "Power subsystem",
+    "Thermal assembly",
+    "Wireless and network subsystem",
+    "Controller assembly",
+    "Cables, ports and connectors"
+  ],
+  "pricing": "Not estimated",
+  "supplier_selection": "Pending engineering requirements"
+}
